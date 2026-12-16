@@ -26,7 +26,7 @@ By combining artificial intelligence with Retrieval-Augmented Generation (RAG), 
 
 ---
 
-## 🛠️ Technologies Used
+##  Technologies Used
 
 | Technology | Purpose |
 |---|---|
