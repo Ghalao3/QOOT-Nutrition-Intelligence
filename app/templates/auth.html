@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#F7F3EA">
+    <meta name="description" content="QOOT — مساحة ذكية لفهم اختياراتك الغذائية">
+    <title
+    data-ar="{{ 'انشاء حساب جديد | قوت' if mode == 'register' else 'تسجيل الدخول | قوت' }}"
+    data-en="{{ 'Create Account | QOOT' if mode == 'register' else 'Sign In | QOOT' }}">
+    {{ 'انشاء حساب جديد | قوت' if mode == 'register' else 'تسجيل الدخول | قوت' }}
+    </title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="auth-page nl-auth">
+
+    <nav class="auth-nav">
+        <a class="auth-brand" href="/" aria-label="QOOT home">
+            <img class="qoot-logo-image" src="{{ url_for('static', filename='images/nutribot-logo.png') }}" alt="QOOT">
+        </a>
+
+    </nav>
+
+    <main class="auth-layout">
+
+        <section class="auth-visual" aria-label="QOOT">
+            <div class="auth-visual-image"></div>
+            <div class="auth-visual-overlay"></div>
+
+            <div class="auth-visual-copy">
+                <h1>
+                    <span data-ar="اختيارات غذائية أكثر وعيا" data-en="More mindful nutrition choices">
+                        اختيارات غذائية أكثر وعيا
+                    </span>
+                    <br>
+                    <em data-ar="تبدأ من هنا" data-en="start here">تبدأ من هنا</em>
+                </h1>
+
+                <p
+                    data-ar="مساحة متكاملة تجمع المعرفة الغذائية الموثوقة والأدوات العملية وملفك الصحي في تجربة واحدة"
+                    data-en="An integrated space bringing together reliable nutrition knowledge practical tools and your health profile in one experience">
+                    مساحة متكاملة تجمع المعرفة الغذائية الموثوقة والأدوات العملية وملفك الصحي في تجربة واحدة
+                </p>
+
+                <span class="auth-visual-wordmark"></span>
+            </div>
+        </section>
+
+        <section class="auth-form-side">
+
+            <div class="auth-card">
+
+                <a class="auth-mobile-brand" href="/">
+                    <img class="qoot-logo-image" src="{{ url_for('static', filename='images/nutribot-logo.png') }}" alt="QOOT">
+                </a>
+
+                <h2
+                    data-ar="{{ 'إنشاء حساب جديد' if mode == 'register' else 'تسجيل الدخول' }}"
+                    data-en="{{ 'Create Account' if mode == 'register' else 'Sign In' }}">
+                    {{ 'إنشاء حساب جديد' if mode == 'register' else 'تسجيل الدخول' }}
+                </h2>
+
+                <p
+                    class="auth-note"
+                    data-ar="{{ 'أنشئ حسابك للوصول إلى مساحتك الغذائية والصحية' if mode == 'register' else 'تابع إلى مساحتك الشخصية في قوت' }}"
+                    data-en="{{ 'Create your account to access your nutrition and health space' if mode == 'register' else 'Continue to your personal space in QOOT' }}">
+                    {{ 'أنشئ حسابك للوصول إلى مساحتك الغذائية والصحية' if mode == 'register' else 'تابع إلى مساحتك الشخصية في قوت' }}
+                </p>
+
+                {% if error %}
+                <div class="auth-error" role="alert">{{ error }}</div>
+                {% endif %}
+
+                <form method="post" class="auth-form">
+
+                    <label for="email"
+                        data-ar="البريد الإلكتروني"
+                        data-en="Email">
+                        البريد الإلكتروني
+                    </label>
+
+                    <input
+                        id="email"
+                        name="email"
+                        type="email"
+                        autocomplete="email"
+                        required
+                        maxlength="254"
+                        value="{{ request.form.get('email','') }}"
+                        placeholder="name@example.com">
+
+                    <label for="password"
+                        data-ar="كلمة المرور"
+                        data-en="Password">
+                        كلمة المرور
+                    </label>
+
+                    <input
+                        id="password"
+                        name="password"
+                        type="password"
+                        autocomplete="{{ 'new-password' if mode == 'register' else 'current-password' }}"
+                        required
+                        minlength="8"
+                        placeholder="••••••••">
+
+                    {% if mode == 'register' %}
+
+                    <label for="confirm_password"
+                        data-ar="تأكيد كلمة المرور"
+                        data-en="Confirm Password">
+                        تأكيد كلمة المرور
+                    </label>
+
+                    <input
+                        id="confirm_password"
+                        name="confirm_password"
+                        type="password"
+                        autocomplete="new-password"
+                        required
+                        minlength="8"
+                        placeholder="••••••••">
+
+                    {% endif %}
+
+                    <button class="auth-submit" type="submit">
+                        <span
+                            data-ar="{{ 'إنشاء الحساب' if mode == 'register' else 'تسجيل الدخول' }}"
+                            data-en="{{ 'Create Account' if mode == 'register' else 'Sign In' }}">
+                            {{ 'إنشاء الحساب' if mode == 'register' else 'تسجيل الدخول' }}
+                        </span>
+                    </button>
+
+                </form>
+
+                <p class="auth-switch">
+
+                    <span
+                        data-ar="{{ 'لديك حساب بالفعل؟' if mode == 'register' else 'ليس لديك حساب؟' }}"
+                        data-en="{{ 'Already have an account?' if mode == 'register' else 'Don’t have an account?' }}">
+                        {{ 'لديك حساب بالفعل؟' if mode == 'register' else 'ليس لديك حساب؟' }}
+                    </span>
+
+                    <a href="{{ url_for('main.login' if mode == 'register' else 'main.register') }}"
+                        data-ar="{{ 'تسجيل الدخول' if mode == 'register' else 'إنشاء حساب جديد' }}"
+                        data-en="{{ 'Sign In' if mode == 'register' else 'Create an account' }}">
+                        {{ 'تسجيل الدخول' if mode == 'register' else 'إنشاء حساب جديد' }}
+                    </a>
+
+                </p>
+
+                <p
+                    class="auth-disclaimer"
+                    data-ar="بياناتك وملفك الصحي ضمن مساحتك الخاصة في قوت"
+                    data-en="Your data and health profile are part of your personal QOOT space">
+                    بياناتك وملفك الصحي ضمن مساحتك الخاصة في قوت
+                </p>
+
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+    (() => {
+        const savedLanguage =
+            localStorage.getItem('qoot_language') ||
+            localStorage.getItem('nutribot_language') ||
+            'ar';
+
+        function applyLanguage(language) {
+            const lang = language === 'en' ? 'en' : 'ar';
+
+            document.documentElement.lang = lang;
+            document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+
+            document.querySelectorAll('[data-ar][data-en]').forEach(element => {
+                const value = element.getAttribute(`data-${lang}`);
+
+                if (value !== null) {
+                    element.innerHTML = value;
+                }
+            });
+
+            localStorage.setItem('qoot_language', lang);
+            localStorage.setItem('nutribot_language', lang);
+        }
+
+        applyLanguage(savedLanguage);
+    })();
+    </script>
+
+</body>
+</html>

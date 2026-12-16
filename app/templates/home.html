@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#F7F3EA">
+
+    <title data-ar="مساحتك الغذائية | قوت" data-en="Your Nutrition Space | QOOT">مساحتك الغذائية | قوت</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="workspace-body nl-home-body">
+
+    <nav class="nl-nav nl-home-nav-shell" aria-label="التنقل الرئيسي">
+
+        <a href="/" class="nl-brand qoot-wordmark" aria-label="قُوت — الصفحة الرئيسية">
+            <img src="{{ url_for('static', filename='images/nutribot-logo.png') }}" alt="قُوت QOOT">
+        </a>
+
+        <div class="nl-nav-links">
+            <a href="/about" data-ar="عن قوت" data-en="About QOOT">عن قوت</a>
+        </div>
+
+        <div class="nl-nav-actions">
+
+            <button class="nl-language" id="home-language-toggle" type="button">
+                EN
+            </button>
+
+            <form action="/logout" method="post">
+                <button class="nl-home-logout" type="submit" data-ar="تسجيل الخروج" data-en="Log out">
+                    تسجيل الخروج
+                </button>
+            </form>
+
+        </div>
+
+        <button
+            class="nl-menu-toggle"
+            id="home-mobile-menu-toggle"
+            type="button"
+            aria-label="فتح القائمة"
+            aria-expanded="false">
+            ☰
+        </button>
+
+    </nav>
+
+    <main class="dashboard-content nl-home-view qoot-dashboard">
+
+        <section class="dashboard-welcome" data-reveal>
+
+            <div>
+
+                <h1 data-ar="مرحبا بك في قوت" data-en="Welcome to QOOT">
+                </h1>
+
+                <p
+                    data-ar="غذاؤك بفهم أعمق اختر نقطة البداية التي تناسبك"
+                    data-en="Food understood more deeply Choose where you would like to begin">
+                    غذاؤك، بفهم أعمق. اختر نقطة البداية التي تناسبك.
+                </p>
+            </div>
+
+        </section>
+
+        <section class="qoot-main-actions" aria-label="الوجهات الرئيسية">
+
+            <a class="qoot-action-card" href="{{ url_for('main.health_profile') }}" data-reveal>
+
+                <span class="qoot-action-icon">♡</span>
+
+                <span class="qoot-action-title" data-ar="ملفك الصحي" data-en="Your health profile">
+                    ملفك الصحي
+                </span>
+
+                <span
+                    class="qoot-action-description"
+                    data-ar="أدر معلوماتك الصحية وتفضيلاتك الغذائية"
+                    data-en="Manage your health details and dietary preferences">
+                </span>
+
+            </a>
+
+            <a class="qoot-action-card qoot-action-primary" href="/app" data-reveal>
+
+                <span class="qoot-action-icon">✳</span>
+
+                <span class="qoot-action-title" data-ar="محادثة مع قوت" data-en="Chat with QOOT">
+                </span>
+
+                <span
+                    class="qoot-action-description"
+                    data-ar="اسأل واستكشف وحلل خياراتك الغذائية"
+                    data-en="Ask and explore and analyze your food choices">
+                </span>
+
+            </a>
+
+            <a class="qoot-action-card" href="/shopping-list" data-reveal>
+
+                <span class="qoot-action-icon">▤</span>
+
+                <span class="qoot-action-title" data-ar="قائمة التسوق" data-en="Shopping list">
+                    قائمة التسوق
+                </span>
+
+                <span
+                    class="qoot-action-description"
+                    data-ar="نظم العناصر التي تريد إضافتها إلى مشترياتك"
+                    data-en="Organize the items you want to add to your groceries">
+                </span>
+
+            </a>
+
+        </section>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='js/home.js') }}"></script>
+
+</body>
+</html>

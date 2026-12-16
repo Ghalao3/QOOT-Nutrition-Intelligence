@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title data-ar="محادثة صوتية | قوت" data-en="Voice Chat | QOOT">محادثة صوتية | قوت</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="workspace-body">
+
+    <!-- Topbar -->
+    <header class="nl-home-topbar">
+
+        <a href="/home" class="qoot-wordmark" aria-label="قُوت — الصفحة الرئيسية">
+            <img
+                class="qoot-logo-image"
+                src="{{ url_for('static', filename='images/nutribot-logo.png') }}"
+                alt="قُوت QOOT">
+        </a>
+
+        <nav class="nl-home-actions">
+
+            <a href="/home"
+               class="nl-home-chat-link"
+               data-ar="الرئيسية"
+               data-en="Home">
+                الرئيسية
+            </a>
+
+            <a href="/app"
+               class="nl-home-chat-link"
+               data-ar="المحادثة"
+               data-en="Chat">
+                المحادثة
+            </a>
+
+            <button class="nl-language" id="voice-language-toggle" type="button">
+                EN
+            </button>
+
+        </nav>
+
+    </header>
+
+    <main class="qoot-voice-page">
+
+        <h1 data-ar="تحدث مع قوت" data-en="Talk to QOOT">
+            تحدث مع قوت
+        </h1>
+
+        <p id="voice-state"
+           data-ar="اضغط على الميكروفون وابدأ الحديث"
+           data-en="Press the microphone and start speaking">
+            اضغط على الميكروفون وابدأ الحديث
+        </p>
+
+        <button id="voice-mic"
+                class="qoot-voice-mic"
+                type="button"
+                aria-label="Start voice conversation">
+            <img src="{{ url_for('static', filename='images/microphone.png') }}" alt="Microphone">
+        </button>
+
+        <div id="voice-transcript"
+             class="qoot-voice-transcript"
+             aria-live="polite">
+        </div>
+
+        <div class="qoot-voice-actions">
+
+            <button id="voice-stop"
+                    type="button"
+                    class="nl-primary-button"
+                    data-ar="انهاء المحادثة"
+                    data-en="End conversation">
+                انهاء المحادثة
+            </button>
+
+            <a href="/app"
+               class="nl-text-link"
+               data-ar="العودة الى المحادثة النصية"
+               data-en="Return to text chat">
+                العودة الى المحادثة النصية
+            </a>
+
+        </div>
+
+        <p class="qoot-disclaimer"
+           data-ar="يتطلب استخدام الميكروفون اذن المتصفح واتصالا امنا HTTPS او localhost ويعتمد التعرف على الصوت على دعم المتصفح"
+           data-en="Microphone access requires browser permission and a secure connection HTTPS or localhost Speech recognition depends on browser support">
+            يتطلب استخدام الميكروفون اذن المتصفح واتصالا امنا HTTPS او localhost ويعتمد التعرف على الصوت على دعم المتصفح
+        </p>
+
+    </main>
+
+    <script>
+        (() => {
+            const toggle = document.getElementById("voice-language-toggle");
+
+            let lang =
+                localStorage.getItem("qoot_language") ||
+                localStorage.getItem("nutribot_language") ||
+                "ar";
+
+            function applyLanguage(language) {
+                lang = language === "en" ? "en" : "ar";
+
+                document.documentElement.lang = lang;
+                document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+
+                document.querySelectorAll("[data-ar][data-en]").forEach(element => {
+                    element.textContent = element.dataset[lang];
+                });
+
+                document.title = lang === "en"
+                    ? "Voice Chat | QOOT"
+                    : "محادثة صوتية | قوت";
+
+                toggle.textContent = lang === "ar" ? "EN" : "عربي";
+
+                localStorage.setItem("qoot_language", lang);
+                localStorage.setItem("nutribot_language", lang);
+            }
+
+            toggle.addEventListener("click", () => {
+                applyLanguage(lang === "ar" ? "en" : "ar");
+            });
+
+            applyLanguage(lang);
+        })();
+    </script>
+
+    <script src="{{ url_for('static', filename='js/voice.js') }}"></script>
+
+</body>
+</html>

@@ -1,0 +1,479 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F7F3EA">
+<meta name="description" content="قوت — منصة ذكية للتغذية. غذاؤك، بفهم أعمق.">
+<title data-ar="قوت | غذاؤك بفهم أعمق" data-en="QOOT | Nutrition Understood">قوت | غذاؤك بفهم أعمق</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+<style>
+
+.nl-glass-layer {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    isolation: isolate;
+}
+
+.nl-glass {
+    position: absolute;
+    display: block;
+    border: 1px solid rgba(255,255,255,.55);
+    background:
+        radial-gradient(circle at 30% 25%,
+            rgba(255,255,255,.65),
+            rgba(255,255,255,.12) 48%,
+            rgba(40,92,67,.08) 100%);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    box-shadow:
+        inset 0 0 35px rgba(255,255,255,.3),
+        inset 0 0 12px rgba(255,255,255,.2),
+        0 15px 45px rgba(31,60,39,.07);
+    will-change: transform, opacity;
+}
+
+.nl-glass-one {
+    width: 270px;
+    height: 270px;
+    top: 12%;
+    left: 7%;
+    border-radius: 50%;
+    opacity: .65;
+    animation: qoot-float-one 13s ease-in-out infinite;
+}
+
+.nl-glass-two {
+    width: 190px;
+    height: 190px;
+    top: 24%;
+    right: 9%;
+    border-radius: 43%;
+    background:
+        radial-gradient(circle at 35% 30%,
+            rgba(255,255,255,.55),
+            rgba(40,92,67,.15) 75%);
+    opacity: .58;
+    animation: qoot-float-two 16s ease-in-out infinite;
+}
+
+.nl-glass-three {
+    width: 120px;
+    height: 120px;
+    top: 53%;
+    left: 41%;
+    border-radius: 50%;
+    opacity: .48;
+    animation: qoot-float-three 11s ease-in-out infinite;
+}
+
+.nl-glass-four {
+    width: 78px;
+    height: 78px;
+    top: 10%;
+    left: 55%;
+    border-radius: 50%;
+    background: rgba(255,255,255,.2);
+    opacity: .6;
+    animation: qoot-float-four 14s ease-in-out infinite;
+}
+
+.nl-glass-five {
+    width: 100px;
+    height: 100px;
+    bottom: 25%;
+    right: 26%;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 35% 30%,
+            rgba(255,255,255,.5),
+            rgba(40,92,67,.16));
+    opacity: .5;
+    animation: qoot-float-five 17s ease-in-out infinite;
+}
+
+@keyframes qoot-float-one {
+    0%, 100% {
+        transform: translate3d(0, 0, 0) scale(1);
+        opacity: .58;
+    }
+    50% {
+        transform: translate3d(12px, -18px, 0) scale(1.04);
+        opacity: .78;
+    }
+}
+
+@keyframes qoot-float-two {
+    0%, 100% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+        opacity: .5;
+    }
+    50% {
+        transform: translate3d(-14px, 16px, 0) rotate(5deg);
+        opacity: .72;
+    }
+}
+
+@keyframes qoot-float-three {
+    0%, 100% {
+        transform: translate3d(0, 0, 0) scale(1);
+        opacity: .4;
+    }
+    50% {
+        transform: translate3d(10px, -12px, 0) scale(1.08);
+        opacity: .65;
+    }
+}
+
+@keyframes qoot-float-four {
+    0%, 100% {
+        transform: translate3d(0, 0, 0) scale(1);
+        opacity: .48;
+    }
+    50% {
+        transform: translate3d(-8px, 12px, 0) scale(1.1);
+        opacity: .72;
+    }
+}
+
+@keyframes qoot-float-five {
+    0%, 100% {
+        transform: translate3d(0, 0, 0) scale(1);
+        opacity: .42;
+    }
+    50% {
+        transform: translate3d(-12px, -15px, 0) scale(1.07);
+        opacity: .65;
+    }
+}
+
+@media (max-width: 768px) {
+    .nl-glass-one {
+        width: 155px;
+        height: 155px;
+        top: 15%;
+        left: -5%;
+    }
+
+    .nl-glass-two {
+        width: 115px;
+        height: 115px;
+        top: 24%;
+        right: -5%;
+    }
+
+    .nl-glass-three {
+        width: 75px;
+        height: 75px;
+        top: 48%;
+        left: 45%;
+    }
+
+    .nl-glass-four {
+        width: 48px;
+        height: 48px;
+    }
+
+    .nl-glass-five {
+        width: 62px;
+        height: 62px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nl-glass {
+        animation: none !important;
+    }
+}
+</style>
+</head>
+
+<body class="landing-body nl-landing">
+
+{% set app_url = '/home' if logged_in else '/login' %}
+
+<nav class="nl-nav" aria-label="التنقل الرئيسي">
+
+    <a class="nl-brand qoot-wordmark" href="/" aria-label="قوت — الصفحة الرئيسية">
+        <img src="{{ url_for('static', filename='images/nutribot-logo.png') }}" alt="قوت QOOT">
+    </a>
+
+    <div class="nl-nav-links">
+        <a href="#how-to-use"
+           data-ar="كيف يتم استخدام قوت؟"
+           data-en="How to use QOOT?">
+            كيف يتم استخدام قوت؟
+        </a>
+    </div>
+
+    <div class="nl-nav-actions">
+        <button class="nl-language" id="landing-language" type="button">EN</button>
+
+        <a class="nl-nav-cta" href="{{ app_url }}"
+           data-ar="استكشف قوت"
+           data-en="Explore QOOT">
+            استكشف قوت <span>↗</span>
+        </a>
+    </div>
+
+    <button class="nl-menu-toggle"
+            id="mobile-menu-toggle"
+            type="button"
+            aria-label="فتح القائمة"
+            aria-expanded="false">
+        ☰
+    </button>
+</nav>
+
+<main>
+
+    <!-- Hero Section -->
+    <header class="nl-hero" id="top">
+
+        <div class="nl-hero-image" aria-hidden="true"></div>
+        <div class="nl-hero-wash" aria-hidden="true"></div>
+
+        <!-- الدوائر الزجاجية الجديدة -->
+        <div class="nl-glass-layer" aria-hidden="true">
+            <span class="nl-glass nl-glass-one"></span>
+            <span class="nl-glass nl-glass-two"></span>
+            <span class="nl-glass nl-glass-three"></span>
+            <span class="nl-glass nl-glass-four"></span>
+            <span class="nl-glass nl-glass-five"></span>
+        </div>
+
+        <div class="nl-hero-content page-wrap">
+
+            <div class="nl-hero-copy" data-reveal>
+
+                <h1
+                    data-ar="قرارات غذائية أوضح تبدأ من <em>احتياجاتك</em>"
+                    data-en="Clearer food choices shaped around <em>your needs</em>">
+                    <span>قرارات غذائية أوضح</span>
+                    <span>تبدأ من <em>احتياجاتك</em></span>
+                </h1>
+
+                <p class="nl-hero-description"
+                   data-ar="قوت منصة ذكية للتغذية تربط بين المحادثة النصية والصوتية وتحليل الصور وملفك الصحي لتساعدك على فهم خياراتك الغذائية واكتشاف البدائل المناسبة، ومراعاة حالتك الصحية والأدوية التي تستخدمها"
+                   data-en="QOOT is an intelligent nutrition platform that brings text and voice conversations image analysis and your health profile together to help you understand food choices discover suitable alternatives and consider your health conditions and medications">
+                    قُوت منصة ذكية للتغذية، تربط بين المحادثة النصية والصوتية، وتحليل الصور، وملفك الصحي لتساعدك على فهم خياراتك الغذائية، واكتشاف البدائل المناسبة، ومراعاة حالتك الصحية والأدوية التي تستخدمها.
+                </p>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- How to use QOOT -->
+    <section class="nl-tools-section qoot-how-section" id="how-to-use">
+
+        <div class="page-wrap">
+
+            <div class="nl-tools-heading" data-reveal>
+
+                <div>
+
+                    <h2
+                        data-ar="كيف يتم استخدام <em>قوت؟</em>"
+                        data-en="How do you use <em>QOOT?</em>">
+                        كيف يتم استخدام <em>قُوت؟</em>
+                    </h2>
+                </div>
+
+                <p
+                    data-ar="تعرف على أدوات قوت وكيف تساعدك على فهم خياراتك الغذائية واستكشاف ما يناسبك وتحويل المعلومات إلى خطوات عملية"
+                    data-en="Explore QOOT’s tools and discover how they help you understand your nutritional choices find what works for you and turn information into practical steps">
+                </p>
+
+            </div>
+
+            <div class="nl-tool-list qoot-info-list">
+
+                <div class="nl-tool-row" data-reveal>
+                    <span data-ar="المحادثة النصية والصوتية" data-en="Text and voice Chat">
+                        المحادثة النصية والصوتية
+                    </span>
+                    <small data-ar="تحدث مع قوت بكتابة أسئلتك أو باستخدام صوتك" data-en="Chat with QOOT by typing your questions or using your voice">
+                    </small>
+                </div>
+
+                <div class="nl-tool-row" data-reveal>
+                    <span data-ar="تحليل الصور" data-en="Image analysis">
+                        تحليل الصور
+                    </span>
+                    <small data-ar="ارفع صورة وجبتك أو التقطها لفهم مكوناتها" data-en="Upload or capture a photo of your meal to understand its ingredients">
+                    </small>
+                </div>
+
+                <div class="nl-tool-row" data-reveal>
+                    <span data-ar="البدائل الغذائية الذكية" data-en="Smart food alternatives">
+                        البدائل الغذائية الذكية
+                    </span>
+                    <small data-ar="اكتشف بدائل غذائية تتناسب مع ملفك الصحي وتفضيلاتك" data-en="Discover food alternatives tailored to your health profile and preferences">
+                    </small>
+                </div>
+
+                <div class="nl-tool-row" data-reveal>
+                    <span data-ar="تقييم الوجبات" data-en="Meal evaluation">
+                        تقييم الوجبات
+                    </span>
+                    <small data-ar="تعرف على مدى ملاءمة وجبتك لملفك الصحي" data-en="Understand how a meal fits your health profile">
+                    </small>
+                </div>
+
+                <div class="nl-tool-row" data-reveal>
+                    <span data-ar="ماسح الملصقات الغذائية" data-en="Nutrition label scanner">
+                        ماسح الملصقات الغذائية
+                    </span>
+                    <small data-ar="افهم المكونات والقيم الغذائية من خلال تصوير الملصق الغذائي" data-en="Understand food ingredients and nutritional values by scanning product labels">
+                    </small>
+                </div>
+
+                <div class="nl-tool-row" data-reveal>
+                    <span data-ar="حول مكوناتك إلى وجبات" data-en="Turn Your Ingredients into Meals">
+                    </span>
+                    <small data-ar="اكتشف أفكار لوجبات يمكنك إعدادها باستخدام المكونات المتوفرة لديك" data-en="Discover meal ideas you can prepare using the ingredients you already have">
+                    </small>
+                </div>
+
+                <div class="nl-tool-row" data-reveal>
+                    <span data-ar="فحص تعارض الغذاء والأدوية" data-en="Food-Drug Interaction Check">
+                    </span>
+                    <small data-ar="اطلع على التنبيهات بشأن التداخلات المحتملة بين بعض الأطعمة وأدويتك" data-en="Explore alerts about potential interactions between certain foods and your medications">
+                    </small>
+                </div>
+
+                <div class="nl-tool-row" data-reveal>
+                    <span data-ar="قائمة التسوق" data-en="Shopping list">
+                        قائمة التسوق
+                    </span>
+                    <small data-ar="نظم قائمة مشترياتك بناء على الأطعمة المناسبة لك" data-en="Organize your shopping list based on foods suitable for you">
+                    </small>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- Footer -->
+<footer class="nl-footer page-wrap" aria-label="تذييل الصفحة">
+
+    <a class="nl-footer-brand" href="#top" aria-label="العودة إلى أعلى الصفحة">
+        <img src="{{ url_for('static', filename='images/nutribot-logo.png') }}" alt="قُوت QOOT">
+    </a>
+
+    <p
+        data-ar="قوت غذاؤك بفهم أعمق"
+        data-en="QOOT Nutrition understood more deeply">
+    </p>
+
+    <span
+        data-ar="قوت تم الإعداد والعمل بواسطة غلا"
+        data-en="QOOT Crafted and developed by Ghala">
+    </span>
+
+</footer>
+
+<script>
+(() => {
+
+    const b = document.getElementById('landing-language');
+    const m = document.getElementById('mobile-menu-toggle');
+    const links = document.querySelector('.nl-nav-links');
+
+    let lang = (
+        localStorage.getItem('qoot_language') ||
+        localStorage.getItem('nutribot_language') ||
+        'ar'
+    ) === 'en' ? 'en' : 'ar';
+
+    function setLang(v) {
+
+        lang = v;
+
+        localStorage.setItem('qoot_language', v);
+        localStorage.setItem('nutribot_language', v);
+
+        document.documentElement.lang = v;
+        document.documentElement.dir = v === 'ar' ? 'rtl' : 'ltr';
+
+        document.querySelectorAll('[data-ar][data-en]').forEach(el => {
+            const value = el.dataset[v];
+
+            if (value !== undefined) {
+                el.innerHTML = value;
+            }
+        });
+
+        b.textContent = v === 'ar' ? 'EN' : 'عربي';
+    }
+
+    b.addEventListener('click', () => {
+        setLang(lang === 'ar' ? 'en' : 'ar');
+    });
+
+    m.addEventListener('click', () => {
+
+        const open = links.classList.toggle('is-open');
+
+        m.setAttribute('aria-expanded', String(open));
+    });
+
+    links.querySelectorAll('a').forEach(a => {
+        a.addEventListener('click', () => {
+            links.classList.remove('is-open');
+            m.setAttribute('aria-expanded', 'false');
+        });
+    });
+
+    setLang(lang);
+
+    const items = document.querySelectorAll('[data-reveal]');
+
+    if (
+        'IntersectionObserver' in window &&
+        !matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+
+        const observer = new IntersectionObserver(entries => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add('is-visible');
+
+                    observer.unobserve(entry.target);
+                }
+
+            });
+
+        }, {
+            threshold: 0.12
+        });
+
+        items.forEach(item => observer.observe(item));
+
+    } else {
+
+        items.forEach(item => {
+            item.classList.add('is-visible');
+        });
+
+    }
+
+})();
+</script>
+
+</body>
+</html>

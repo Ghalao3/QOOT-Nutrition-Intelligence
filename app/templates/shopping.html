@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#F7F3EA">
+
+    <title data-ar="قائمة مشترياتك | قوت" data-en="Your Shopping List | QOOT">قائمة مشترياتك | قوت</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="workspace-body">
+
+    <!-- Topbar -->
+    <header class="nl-home-topbar">
+
+        <a href="/home" class="qoot-wordmark" aria-label="قُوت — الصفحة الرئيسية">
+            <img
+                class="qoot-logo-image"
+                src="{{ url_for('static', filename='images/nutribot-logo.png') }}"
+                alt="قُوت QOOT">
+        </a>
+
+        <nav class="nl-home-actions">
+
+            <a href="/home"
+               class="nl-home-chat-link"
+               data-ar="الرئيسية"
+               data-en="Home">
+                الرئيسية
+            </a>
+
+            <a href="/app"
+               class="nl-home-chat-link"
+               data-ar="المحادثة"
+               data-en="Chat">
+                المحادثة
+            </a>
+
+            <button class="nl-language" id="shopping-language-toggle" type="button">
+                EN
+            </button>
+
+        </nav>
+
+    </header>
+
+    <!-- Shopping List -->
+    <main class="qoot-static-page qoot-shopping">
+
+        <h1
+            data-ar="قائمة التسوق"
+            data-en="Shopping List">
+            قائمة التسوق
+        </h1>
+
+        <p
+            data-ar="اجمع العناصر التي تريد تذكرها وأدر قائمتك في أي وقت"
+            data-en="Collect the items you want to remember and manage your list anytime">
+        </p>
+
+        <!-- Add Item Form -->
+        <form id="shopping-add-form" class="qoot-shopping-add">
+
+            <input
+                id="shopping-item"
+                type="text"
+                maxlength="120"
+                placeholder="أضف عنصر إلى القائمة"
+                data-placeholder-ar="أضف عنصراً إلى القائمة"
+                data-placeholder-en="Add an item to your list"
+                required>
+
+            <input
+                id="shopping-quantity"
+                type="text"
+                maxlength="60"
+                placeholder="الكمية (اختياري)"
+                data-placeholder-ar="الكمية (اختياري)"
+                data-placeholder-en="Quantity (optional)">
+
+            <button
+                class="nl-primary-button"
+                type="submit"
+                data-ar="إضافة"
+                data-en="Add">
+                إضافة
+            </button>
+
+        </form>
+
+        <p id="shopping-status" role="status" aria-live="polite"></p>
+
+        <ul id="shopping-items" class="qoot-shopping-items"></ul>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='js/shopping.js') }}"></script>
+
+    <!-- Language Toggle -->
+    <script>
+    (() => {
+
+        const languageButton = document.getElementById('shopping-language-toggle');
+
+        let lang = (
+            localStorage.getItem('qoot_language') ||
+            localStorage.getItem('nutribot_language') ||
+            'ar'
+        ) === 'en' ? 'en' : 'ar';
+
+        const itemInput = document.getElementById('shopping-item');
+        const quantityInput = document.getElementById('shopping-quantity');
+
+        function setLanguage(value) {
+
+            lang = value;
+
+            localStorage.setItem('qoot_language', value);
+            localStorage.setItem('nutribot_language', value);
+
+            document.documentElement.lang = value;
+            document.documentElement.dir = value === 'ar' ? 'rtl' : 'ltr';
+
+            document.querySelectorAll('[data-ar][data-en]').forEach(element => {
+
+                const translation = element.dataset[value];
+
+                if (translation !== undefined) {
+                    element.textContent = translation;
+                }
+
+            });
+
+            itemInput.placeholder = itemInput.dataset[`placeholder${value.toUpperCase()}`];
+            quantityInput.placeholder = quantityInput.dataset[`placeholder${value.toUpperCase()}`];
+
+            languageButton.textContent = value === 'ar' ? 'EN' : 'عربي';
+
+        }
+
+        languageButton.addEventListener('click', () => {
+
+            setLanguage(lang === 'ar' ? 'en' : 'ar');
+
+        });
+
+        setLanguage(lang);
+
+    })();
+    </script>
+
+</body>
+</html>

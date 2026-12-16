@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#F7F3EA">
+
+    <title data-ar="عن قوت | قوت" data-en="About QOOT | QOOT">عن قوت | قوت</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        body.nl-home-body {
+            padding-top: 0 !important;
+        }
+        main.qoot-static-page.qoot-about-page {
+            margin-top: 16px !important;
+            padding-top: 12px !important;
+        }
+    </style>
+</head>
+
+<body class="workspace-body nl-home-body">
+
+    <!-- Topbar -->
+    <header class="nl-home-topbar">
+
+        <a href="/home" class="qoot-wordmark" aria-label="قوت الصفحة الرئيسية">
+            <img
+                class="qoot-logo-image"
+                src="{{ url_for('static', filename='images/nutribot-logo.png') }}"
+                alt="قوت QOOT">
+        </a>
+
+        <nav class="nl-home-actions">
+
+            <a href="/home"
+               class="nl-home-chat-link"
+               data-ar="الرئيسية"
+               data-en="Home">
+                الرئيسية
+            </a>
+
+            <a href="/app"
+               class="nl-home-chat-link"
+               data-ar="المحادثة"
+               data-en="Chat">
+                المحادثة
+            </a>
+
+            <button class="nl-language" id="about-language-toggle" type="button">
+                English
+            </button>
+
+        </nav>
+
+    </header>
+
+    <main class="qoot-static-page qoot-about-page">
+
+        <h1
+            data-ar="عن قوت"
+            data-en="About QOOT">
+            عن قوت
+        </h1>
+
+        <h2
+            data-ar="غذاؤك بفهم اعمق"
+            data-en="Nutrition understood more deeply">
+            غذاؤك بفهم اعمق
+        </h2>
+
+        <p
+            data-ar="قوت منصة ذكية للتغذية تهدف الى مساعدة الافراد على فهم خياراتهم الغذائية واتخاذ قرارات اكثر وعيا من خلال تجربة متكاملة تجمع بين المحادثة النصية والصوتية وتحليل الصور والملف الصحي الشخصي"
+            data-en="QOOT is an intelligent nutrition platform designed to help people understand their food choices and make more informed decisions through an integrated experience that brings together text and voice conversations image analysis and a personal health profile">
+            قوت منصة ذكية للتغذية تهدف الى مساعدة الافراد على فهم خياراتهم الغذائية واتخاذ قرارات اكثر وعيا من خلال تجربة متكاملة تجمع بين المحادثة النصية والصوتية وتحليل الصور والملف الصحي الشخصي
+        </p>
+
+        <p
+            data-ar="تتيح المنصة للمستخدم الاستفسار عن التغذية وتحليل الوجبات والملصقات الغذائية واكتشاف البدائل المناسبة وتوليد افكار وجبات اعتمادا على المكونات المتوفرة وانشاء قوائم تسوق منظمة كما تراعي المعلومات الصحية والادوية التي يختار المستخدم اضافتها عند تقديم الاقتراحات والتنبيهات المتعلقة بالتداخلات المحتملة بين الغذاء والادوية"
+            data-en="The platform allows users to ask nutrition questions analyze meals and food labels discover suitable alternatives generate meal ideas from available ingredients and create organized shopping lists It also takes into account the health information and medications users choose to provide when offering suggestions and alerts about potential food medication interactions">
+            تتيح المنصة للمستخدم الاستفسار عن التغذية وتحليل الوجبات والملصقات الغذائية واكتشاف البدائل المناسبة وتوليد افكار وجبات اعتمادا على المكونات المتوفرة وانشاء قوائم تسوق منظمة كما تراعي المعلومات الصحية والادوية التي يختار المستخدم اضافتها عند تقديم الاقتراحات والتنبيهات المتعلقة بالتداخلات المحتملة بين الغذاء والادوية
+        </p>
+
+        <p
+            data-ar="يعتمد قوت على كتب ومراجع متخصصة في التغذية الطبية لتقديم معلومات وارشادات تساعد المستخدم على فهم احتياجاته الغذائية بصورة اوضح ضمن تجربة شخصية تجمع المعرفة والادوات العملية في مكان واحد"
+            data-en="QOOT draws on specialized medical nutrition books and references to provide information and guidance that help users better understand their nutritional needs within a personalized experience that brings knowledge and practical tools together in one place">
+            يعتمد قوت على كتب ومراجع متخصصة في التغذية الطبية لتقديم معلومات وارشادات تساعد المستخدم على فهم احتياجاته الغذائية بصورة اوضح ضمن تجربة شخصية تجمع المعرفة والادوات العملية في مكان واحد
+        </p>
+
+        <p
+            class="qoot-disclaimer"
+            data-ar="المعلومات المقدمة لاغراض التوعية والارشاد ولا تعد تشخيصا او بديلا عن استشارة الطبيب او اخصائي التغذية"
+            data-en="The information provided is for educational and guidance purposes only and does not constitute a medical diagnosis or a substitute for consulting a doctor or registered dietitian">
+            المعلومات المقدمة لاغراض التوعية والارشاد ولا تعد تشخيصا او بديلا عن استشارة الطبيب او اخصائي التغذية
+        </p>
+
+    </main>
+
+    <script>
+    (() => {
+
+        let lang = (
+            localStorage.getItem('qoot_language') ||
+            localStorage.getItem('nutribot_language') ||
+            'ar'
+        ) === 'en' ? 'en' : 'ar';
+
+        const button = document.getElementById('about-language-toggle');
+
+        function apply() {
+
+            document.documentElement.lang = lang;
+            document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+
+            document.querySelectorAll('[data-ar][data-en]').forEach(el => {
+
+                const value = el.dataset[lang];
+
+                if (value !== undefined) {
+                    el.textContent = value;
+                }
+
+            });
+
+            button.textContent = lang === 'ar' ? 'EN' : 'عربي';
+
+        }
+
+        button.addEventListener('click', () => {
+
+            lang = lang === 'ar' ? 'en' : 'ar';
+
+            localStorage.setItem('qoot_language', lang);
+            localStorage.setItem('nutribot_language', lang);
+
+            apply();
+
+        });
+
+        apply();
+
+    })();
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#F7F3EA">
+
+    <title data-ar="محادثة | قوت" data-en="Chat | QOOT">محادثة | قوت</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="workspace-body chat-page-body nl-app-surface">
+
+<div class="workspace-shell">
+
+    <aside id="sidebar" class="workspace-sidebar">
+
+        <button type="button" id="new-chat-button" class="new-chat-button">
+            <span class="nav-glyph">✎</span>
+            <span data-ar="محادثة جديدة" data-en="New chat">محادثة جديدة</span>
+        </button>
+
+        <div class="sidebar-history-head">
+            <span class="sidebar-nav-label" id="sidebar-title">المحادثات الأخيرة</span>
+            <span class="history-count" id="history-count">—</span>
+        </div>
+
+        <ul id="conversations-list" class="conversations-list"></ul>
+
+        <div class="sidebar-bottom">
+
+            <a href="/home" class="back-home-link">
+                <span>↶</span>
+                <span data-ar="العودة للرئيسية" data-en="Back to home">العودة للرئيسية</span>
+            </a>
+
+            <form action="/logout" method="post" class="logout-form">
+                <button type="submit" class="back-home-link logout-button">
+                    <span>↪</span>
+                    <span data-ar="تسجيل الخروج" data-en="Log out">تسجيل الخروج</span>
+                </button>
+            </form>
+
+        </div>
+
+    </aside>
+
+    <main class="workspace-main">
+
+        <!-- Topbar -->
+        <header class="workspace-topbar">
+
+            <div class="topbar-left">
+
+                <button type="button" id="toggle-sidebar-button" class="mobile-sidebar-toggle sidebar-toggle" title="Menu">
+                    ☰
+                </button>
+
+                <div class="breadcrumb">
+                    <a href="/home" class="qoot-wordmark" aria-label="Home"><img class="qoot-logo-image" src="{{ url_for('static', filename='images/nutribot-logo.png') }}" alt="قُوت QOOT"></a>
+                    <b id="header-subtitle" data-ar="المحادثات" data-en="Conversations">المحادثات</b>
+                </div>
+
+            </div>
+
+            <div class="topbar-actions">
+
+                <label class="select-wrap">
+                    <span id="language-label">اللغة:</span>
+                    <select id="language-select">
+                        <option value="ar" selected>العربية</option>
+                        <option value="en">English</option>
+                    </select>
+                </label>
+
+            </div>
+
+        </header>
+
+        <!-- Chat View -->
+        <section class="chat-view app-view" id="chat-view">
+
+            <div class="chat-workspace">
+
+                <section id="chat-box" class="chat-box" aria-live="polite"></section>
+
+                <div class="composer-area">
+
+                    <form id="chat-form" class="chat-form">
+
+                        <!-- Image upload -->
+                        <input
+                            type="file"
+                            id="chat-image-input"
+                            accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                            hidden
+                        >
+
+                        <!-- Camera capture -->
+                        <div id="camera-modal" class="camera-modal" hidden>
+                            <div class="camera-modal-content">
+                                <video id="camera-preview" autoplay playsinline></video>
+
+                                <div class="camera-modal-actions">
+                                    <button
+                                        type="button"
+                                        id="take-photo-button"
+                                        data-ar="التقاط الصورة"
+                                        data-en="Take photo"
+                                    >
+                                        التقاط الصورة
+                                    </button>
+
+                                    <button
+                                        type="button"
+                                        id="close-camera-button"
+                                        data-ar="إغلاق"
+                                        data-en="Close"
+                                    >
+                                        إغلاق
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <canvas id="camera-canvas" hidden></canvas>
+
+                        <button
+                            type="button"
+                            id="attach-image-button"
+                            class="mic-button image-choice-button"
+                        >
+                            <img
+                                src="{{ url_for('static', filename='images/upload.png') }}"
+                                alt=""
+                            >
+                        </button>
+
+                        <button
+                            type="button"
+                            id="capture-image-button"
+                            class="mic-button image-choice-button"
+                        >
+                            <img src="{{ url_for('static', filename='images/camera.png') }}" alt="">
+                        </button>
+
+                        <details class="chat-tools-menu">
+                            <summary aria-label="أدوات قُوت">＋</summary>
+
+                            <div class="chat-tools-popover">
+                                <b data-ar="كيف يمكنني مساعدتك؟" data-en="How can I help?">كيف يمكنني مساعدتك؟</b>
+
+                                <button
+                                    type="button"
+                                    data-prompt-ar="اقترح بدائل غذائية مناسبة لي"
+                                    data-prompt-en="Suggest smart food alternatives suitable for me"
+                                    data-ar="البدائل الغذائية الذكية"
+                                    data-en="Smart food alternatives"
+                                >
+                                    البدائل الغذائية الذكية
+                                </button>
+
+                                <button
+                                    type="button"
+                                    data-prompt-ar="قيم مدى توافق وجبتي مع ملفي الصحي"
+                                    data-prompt-en="Evaluate how compatible my meal is with my health profile"
+                                    data-ar="تقييم توافق الوجبة"
+                                    data-en="Meal compatibility"
+                                >
+                                    تقييم توافق الوجبة
+                                </button>
+
+                                <button
+                                    type="button"
+                                    data-prompt-ar="سارفع صورة ملصق غذائي لتحليله"
+                                    data-prompt-en="I will upload a nutrition label photo to analyze it"
+                                    data-ar="ماسح الملصقات الغذائية"
+                                    data-en="Nutrition label scanner"
+                                >
+                                    ماسح الملصقات الغذائية
+                                </button>
+
+                                <button
+                                    type="button"
+                                    data-prompt-ar="هذه المكونات المتوفرة لدي اقترح وجبات منها"
+                                    data-prompt-en="These are the ingredients I have suggest meals from them"
+                                    data-ar="حول مكوناتك الى وجبات"
+                                    data-en="Turn your ingredients into meals"
+                                >
+                                    حول مكوناتك الى وجبات
+                                </button>
+                            </div>
+                        </details>
+
+                        <input
+                            type="text"
+                            id="user-input"
+                            placeholder="اكتب سؤالك أو أرفق صورة..."
+                            data-placeholder-ar="اكتب سؤالك أو أرفق صورة..."
+                            data-placeholder-en="Type your question or attach an image..."
+                            autocomplete="off"
+                        >
+
+                        <button
+                            type="button"
+                            id="mic-button"
+                            class="mic-button"
+                            title="تحدث بالصوت"
+                            aria-label="تحدث مع قوت صوتياً"
+                        >
+                            <img src="{{ url_for('static', filename='images/microphone.png') }}" alt="">
+                        </button>
+
+                        <button type="submit" id="send-button" class="send-button">
+                            <span data-ar="إرسال" data-en="Send">إرسال</span>
+                            <span>↑</span>
+                        </button>
+
+                    </form>
+
+                    <div class="composer-foot">
+                        <span id="status" class="status"></span>
+
+                        <span
+                            data-ar="المعلومات للتوعية والإرشاد ولا تغني عن استشارة المختص"
+                            data-en="QOOT provides helpful information and is not a substitute for professional advice"
+                        >
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+
+</body>
+</html>
