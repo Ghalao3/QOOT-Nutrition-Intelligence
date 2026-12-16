@@ -183,7 +183,3 @@ The project includes several security measures, including:
 
 QOOT aims to combine artificial intelligence and knowledge retrieval technologies to create an accessible nutrition experience, helping users better understand their nutritional needs and make more informed dietary choices.
 
----
-
-**QOOT | قوت**  
-*Nourishment, with Deeper Understanding.*
